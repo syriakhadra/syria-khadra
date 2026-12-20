@@ -29,6 +29,8 @@ path.c0{fill:var(--c0)}path.c1{fill:var(--c1)}path.c2{fill:var(--c2)}path.c3{fil
 .legend .kc0{background:var(--c0)}.legend .kc1{background:var(--c1)}.legend .kc2{background:var(--c2)}.legend .kc3{background:var(--c3);border:1px solid var(--line)}
 .seg.wrap{flex-wrap:wrap}.seg.wrap button{flex:1 1 30%}
 .seg button:disabled{opacity:.45;cursor:not-allowed}
+.layers{margin-bottom:6px}.grp{margin-bottom:8px}.gl{display:block;font-size:.8rem;font-weight:700;color:var(--mute);margin:0 2px 4px}
+.seg.row{flex-wrap:wrap;gap:4px;margin-bottom:0}.seg.row button{flex:1 1 auto;white-space:nowrap;padding:7px 8px;font-size:.9rem}
 :root{--riv:#2f7fb8;--mtn:#8a5a2b;--b0:#d9a55b;--b1:#efd9a6;--b2:#cfe3c0}
 @media (prefers-color-scheme:dark){:root{--riv:#8cc4ee;--mtn:#c9965f;--b0:#a8783a;--b1:#6e6247;--b2:#35502f}}
 path.b0{fill:var(--b0)}path.b1{fill:var(--b1)}path.b2{fill:var(--b2)}
@@ -72,22 +74,31 @@ footer a{color:inherit}
 <h1 id="h1">أين ينمو السنديان في سوريا؟</h1>
 <p class="lead" id="lead">خريطة لما وثّقته مصادرنا حتى الآن. اضغط على أي منطقة لترى ما نعرفه عنها.</p>
 
-<div class="seg wrap" role="group" aria-label="الطبقة">
+<div class="layers" role="group" aria-label="الطبقة">
+<div class="grp"><span class="gl">الطقس</span><div class="seg row">
 <button id="lR" aria-pressed="true">🌧️ أمطار الموسم</button>
+</div></div>
+<div class="grp"><span class="gl">الأشجار</span><div class="seg row">
 <button id="lO" aria-pressed="false">🌳 السنديان</button>
 <button id="lT" aria-pressed="false">🌲 الصنوبر البروتي</button>
 <button id="lK" aria-pressed="false">🫘 الخرنوب</button>
 <button id="lH" aria-pressed="false">🍃 الغار</button>
+</div></div>
+<div class="grp"><span class="gl">الزراعة</span><div class="seg row">
 <button id="lV" aria-pressed="false">🫒 الزيتون</button>
 <button id="lP" aria-pressed="false">🌰 الفستق الحلبي</button>
 <button id="lW" aria-pressed="false">🌾 القمح</button>
 <button id="lC" aria-pressed="false">☁️ القطن</button>
+</div></div>
+<div class="grp"><span class="gl">الطبيعة</span><div class="seg row">
 <button id="lN" aria-pressed="false">🏞️ الأنهار</button>
 <button id="lS" aria-pressed="false">💧 الينابيع</button>
 <button id="lF" aria-pressed="false">🌊 الشلالات</button>
 <button id="lM" aria-pressed="false">⛰️ الجبال</button>
 <button id="lB" aria-pressed="false">🐪 البادية</button>
+</div></div>
 </div>
+<p class="gl" style="margin:12px 2px 4px">مستوى الخريطة</p>
 <div class="seg" role="group" aria-label="مستوى الخريطة">
 <button id="bD" aria-pressed="true">المناطق (61)</button>
 <button id="bG" aria-pressed="false">المحافظات (14)</button>
