@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سوريا خضرا</title>
+<meta name="description" content="مبادرة وطنية مفتوحة لكل السوريين لإعادة الغطاء النباتي">
+<style>
+/* VOICE occasion, warm and hopeful but calm: a national civic movement, not a charity ad
+   IDEA a hillside nursery: the page reads like a Syrian slope that turns from ash to forest
+   PICTURE one layered SVG hillside, burnt trunks on the right, young forest on the left, a sapling growing in front
+   COLOUR white ground, deep forest green fields, soil brown support, sun yellow accent
+   TYPE system Arabic fonts only (no download) so the page stays light on slow Syrian connections
+   LAYOUT laptop: full-width scene with title in the sky corner; phone: title, scene, buttons, then bands stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1710);--ink:light-dark(#10261a,#e6f1e8);--soft:light-dark(#4a5e51,#a9bdae);--line:light-dark(#dbe6dd,#22382a);--card:light-dark(#f3f8f4,#122319);--forest:light-dark(#0f5a35,#0f3d25);--onforest:#f3fbf5;--leaf:light-dark(#2e8b4e,#3fa463);--leafsh:light-dark(#1f6b3a,#2a7a48);--soil:light-dark(#9a6a43,#8a5e3b);--sun:#f2bf3a;--sky1:light-dark(#fbefcf,#16301f);--sky2:light-dark(#e3f2e6,#0b1710);--h3:light-dark(#c7dccb,#1c3a28);--h2:light-dark(#a9c9ae,#18331f);--h1:light-dark(#b98e62,#5a4128);--char:light-dark(#5b524a,#9a8f86)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 system-ui,"Segoe UI",Tahoma,"Noto Sans Arabic","Geeza Pro",Arial,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,7vw,64px);font-weight:800}
+h2{font-size:clamp(28px,4vw,40px);font-weight:800}
+h3{font-size:19px;font-weight:700}
+p{margin:0}
+.band{padding-block:clamp(32px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin-inline:auto}
+.lead{font-size:clamp(17px,2vw,20px);color:var(--soft);margin-top:12px;max-width:34em}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;font:inherit;font-weight:700;text-decoration:none;border:2px solid var(--forest);cursor:pointer}
+.btn.main{background:var(--forest);color:var(--onforest)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+nav .wrap{display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px)}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:19px;text-decoration:none;flex:none}
+.logo svg{width:30px;height:30px}
+.links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.links a{flex:none;text-decoration:none;padding:8px 12px;border-radius:8px;font-size:15px;color:var(--soft)}
+.links a:hover{background:var(--card);color:var(--ink)}
+.hero{position:relative;background:var(--sky2)}
+.hero-text{padding:28px max(5vw,16px) 8px}
+.scene{display:block;width:100%;height:clamp(240px,52vw,520px)}
+.hero-btns{display:flex;flex-wrap:wrap;gap:10px;padding:16px max(5vw,16px) 28px}
+@media(min-width:760px){.hero-text{position:absolute;inset-block-start:clamp(28px,5vw,64px);inset-inline-start:max(5vw,16px);padding:0;max-width:480px;z-index:1}.hero-btns{position:absolute;inset-block-start:calc(clamp(28px,5vw,64px) + 214px);inset-inline-start:max(5vw,16px);padding:0;z-index:1}.scene{height:clamp(480px,48vw,580px)}}
+.sky{fill:url(#skyg)}
+.s1{stop-color:var(--sky1)}
+.s2{stop-color:var(--sky2)}
+.sun{fill:var(--sun)}
+.hill3{fill:var(--h3)}
+.hill2{fill:var(--h2)}
+.hill1{fill:var(--h1)}
+.leaf{fill:var(--leaf)}
+.leafsh{fill:var(--leafsh)}
+.trunk{fill:var(--soil)}
+.char{stroke:var(--char);stroke-width:5;stroke-linecap:round;fill:none}
+.far{opacity:.55}
+.soilm{fill:var(--soil)}
+.stem{stroke:var(--leafsh);stroke-width:5;stroke-linecap:round;fill:none}
+#sprout{transform-box:fill-box;transform-origin:50% 100%;animation:grow 2.4s ease-out both}
+@keyframes grow{from{transform:scale(.25)}to{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){#sprout{animation:none}html{scroll-behavior:auto}}
+.facts{background:var(--forest);color:var(--onforest)}
+.facts h2{color:var(--onforest)}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:28px;margin-top:24px}
+.num{font-size:clamp(40px,6vw,56px);font-weight:800;line-height:1;white-space:nowrap;color:var(--sun)}
+.fgrid p{margin-top:10px;max-width:22em}
+.src{display:inline-block;margin-top:8px;font-size:14px;opacity:.85}
+.mapgrid{display:grid;gap:28px;margin-top:24px}
+@media(min-width:820px){.mapgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
+.tiles{direction:ltr;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:minmax(58px,auto);gap:6px}
+.tile{direction:rtl;font:inherit;font-size:14px;font-weight:700;border:2px solid transparent;border-radius:10px;background:var(--card);color:var(--ink);cursor:pointer;padding:6px 4px;line-height:1.25}
+.tile:hover{border-color:var(--leaf)}
+.tile[aria-pressed=true]{background:var(--forest);color:var(--onforest)}
+.sea{direction:rtl;display:flex;align-items:center;justify-content:center;border-radius:10px;font-size:13px;color:light-dark(#2f6f8f,#8fc3dc);background:light-dark(#e3f1f7,#10283a)}
+.maphint{font-size:14px;color:var(--soft);margin-top:10px}
+.panel{background:var(--card);border-radius:16px;padding:22px}
+.zone{font-size:14px;color:var(--soft)}
+.panel h3{font-size:24px;margin-top:4px}
+.clim{margin-top:6px;color:var(--soft)}
+.trees{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:14px}
+.trees li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start}
+.trees svg{width:44px;height:44px}
+.trees b{display:block}
+.trees span{font-size:15px;color:var(--soft)}
+.note{margin-top:16px;font-size:14px;color:var(--soft);border-top:1px solid var(--line);padding-top:12px}
+.cards{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 14px;margin-top:22px}
+.card{flex:0 0 min(78%,300px);scroll-snap-align:start;background:var(--card);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.card svg{width:56px;height:56px}
+.card p{font-size:17px}
+.cnav{display:flex;gap:8px;margin-top:4px}
+.cnav button{width:48px;height:48px;border-radius:50%;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-size:20px;cursor:pointer}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px}
+form{display:grid;gap:16px;margin-top:22px;max-width:640px}
+label{font-weight:700;display:block;margin-bottom:6px}
+input,select,textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+textarea{min-height:96px;resize:vertical}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pills input{position:absolute;opacity:0;width:1px;height:1px}
+.pills label{margin:0;font-weight:600;padding:10px 16px;border-radius:999px;border:2px solid var(--line);cursor:pointer;min-height:44px;display:flex;align-items:center}
+.pills input:checked+label{background:var(--forest);color:var(--onforest);border-color:var(--forest)}
+.pills input:focus-visible+label{outline:3px solid var(--sun);outline-offset:2px}
+.msg{padding:14px 16px;border-radius:10px;background:var(--card);border-inline-start:4px solid var(--leaf)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:18px;margin-top:24px}
+.step{border-top:4px solid var(--leaf);padding-top:14px}
+.step p{margin-top:6px;color:var(--soft)}
+.money{margin-top:26px;padding:16px 18px;border-radius:12px;background:var(--card)}
+.principles{background:var(--forest);color:var(--onforest)}
+.principles h2{color:var(--onforest)}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:24px;margin-top:22px}
+.pgrid p{margin-top:6px;opacity:.9}
+footer{font-size:15px;color:var(--soft)}
+footer ul{padding-inline-start:18px;margin:8px 0 0}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<g id="pine"><rect x="-4" y="-12" width="8" height="16" class="trunk"/><path d="M0 -78 L24 -36 L13 -36 L30 -8 L-30 -8 L-13 -36 L-24 -36Z" class="leaf"/><path d="M0 -78 L-24 -36 L-13 -36 L-30 -8 L0 -8Z" class="leafsh"/></g>
+<g id="oak"><rect x="-5" y="-30" width="10" height="32" class="trunk"/><circle cx="0" cy="-52" r="30" class="leaf"/><path d="M-30 -52 A30 30 0 0 0 0 -22 L0 -82 A30 30 0 0 0 -30 -52Z" class="leafsh"/></g>
+<g id="burnt"><path d="M0 0 L1 -56 L-12 -72 M1 -40 L12 -56 M1 -24 L-8 -34" class="char"/></g>
+<symbol id="ic" viewBox="-40 -96 80 100"><use href="#oak"/></symbol>
+<symbol id="icp" viewBox="-40 -96 80 100"><use href="#pine"/></symbol>
+</defs>
+</svg>
+
+<nav aria-label="القائمة">
+<div class="wrap">
+<a class="logo" href="#top"><svg viewBox="-40 -96 80 100" aria-hidden="true"><use href="#oak"/></svg>سوريا خضرا</a>
+<div class="links">
+<a href="#region">شجرة منطقتك</a>
+<a href="#know">هل تعلم؟</a>
+<a href="#tell">أخبرنا عن منطقتك</a>
+<a href="#join">شارك</a>
+<a href="#about">عن المبادرة</a>
+</div>
+</div>
+</nav>
+
+<header class="hero" id="top">
+<div class="hero-text">
+<h1>سوريا خضرا</h1>
+<p class="lead">كل سوري يزرع، وكل منطقة تخضرّ. مبادرة مفتوحة لكل السوريين لإعادة الغابات والغطاء النباتي إلى أرضنا.</p>
+</div>
+<svg class="scene" viewBox="0 0 1200 500" preserveAspectRatio="xMidYMax slice" role="img" aria-label="تلة سورية: أشجار محترقة على اليمين وغابة فتية على اليسار وغرسة تنمو في المقدمة">
+<defs><linearGradient id="skyg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="s1"/><stop offset="1" class="s2"/></linearGradient></defs>
+<rect class="sky" width="1200" height="500"/>
+<circle class="sun" cx="250" cy="150" r="58"/>
+<path class="hill3" d="M0 350 C200 304 420 326 620 316 C820 306 1010 328 1200 312 V500 H0Z"/>
+<g id="rowfar" class="far"></g>
+<path class="hill2" d="M0 392 C240 352 460 378 700 364 C900 354 1060 378 1200 368 V500 H0Z"/>
+<g id="rowmid"></g>
+<path class="hill1" d="M0 440 C300 410 600 430 900 418 C1050 412 1150 424 1200 428 V500 H0Z"/>
+<g id="rownear"></g>
+<g transform="translate(600 452)"><ellipse rx="80" ry="14" class="soilm"/><g id="sprout"><path d="M0 0 V-74" class="stem"/><path d="M0 -44 C-34 -54 -46 -80 -12 -84 C-6 -70 -2 -56 0 -44Z" class="leaf"/><path d="M0 -62 C30 -74 40 -98 10 -102 C5 -88 2 -74 0 -62Z" class="leafsh"/></g></g>
+</svg>
+<div class="hero-btns">
+<a class="btn main" href="#tell">أخبرنا عن منطقتك</a>
+<a class="btn ghost" href="#region">اعرف شجرة منطقتك</a>
+</div>
+</header>
+
+<section class="band facts" aria-labelledby="fh">
+<div class="wrap">
+<h2 id="fh">لماذا الآن؟</h2>
+<div class="fgrid">
+<div><div class="num">2.84%</div><p>فقط من مساحة سوريا غابات، حسب تقييم منظمة FAO لعام 2020.</p><a class="src" href="https://wikifarmer.com/library/en/article/syria-vegetation-cover-forest-loss">المصدر</a></div>
+<div><div class="num">11,675 هكتار</div><p>من الغابات والأحراج احترقت في ريف اللاذقية صيف 2025، حسب وزارة الزراعة.</p><a class="src" href="https://english.enabbaladi.net/archives/2025/08/agriculture-ministry-assesses-wildfire-damage-in-latakia-syria">المصدر</a></div>
+<div><div class="num">1,000 هكتار</div><p>خطة مديرية الحراج للتشجير في موسم 2025–2026. نريد أن يكون كل سوري جزءاً منها.</p><a class="src" href="https://english.enabbaladi.net/archives/2025/08/agriculture-ministry-assesses-wildfire-damage-in-latakia-syria">المصدر</a></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="region" aria-labelledby="rh">
+<div class="wrap">
+<h2 id="rh">اختر محافظتك، واعرف ما يناسبها من أشجار</h2>
+<p class="lead">لكل منطقة في سوريا مناخها وتربتها. الشجرة المناسبة تعيش، والشجرة الخطأ تموت ولو زرعناها بحب.</p>
+<div class="mapgrid">
+<div>
+<div class="tiles" id="tiles" role="group" aria-label="محافظات سوريا"></div>
+<p class="maphint">الخريطة تقريبية: كل مربع محافظة، ومواقعها تشبه مواقعها على الأرض.</p>
+<a class="btn ghost" style="margin-top:12px" href="map/">افتح خرائط سوريا خضرا: الطبيعة والزراعة والأمطار ←</a>
+</div>
+<div class="panel" aria-live="polite">
+<div class="zone" id="zname"></div>
+<h3 id="gname"></h3>
+<p class="clim" id="clim"></p>
+<ul class="trees" id="trees"></ul>
+<p class="note">هذه اقتراحات أولية، يراجعها مهندسون زراعيون وخبراء حراج قبل اعتمادها.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="know" aria-labelledby="kh" style="padding-top:0">
+<div class="wrap">
+<div class="head"><h2 id="kh">هل تعلم؟</h2><div class="cnav"><button type="button" id="next" aria-label="البطاقة التالية">→</button><button type="button" id="prev" aria-label="البطاقة السابقة">←</button></div></div>
+<div class="cards" id="cards"></div>
+</div>
+</section>
+
+<section class="band" id="tell" aria-labelledby="th" style="background:var(--card)">
+<div class="wrap">
+<h2 id="th">أخبرنا عن منطقتك</h2>
+<p class="lead">كل بلاغ يصبح نقطة على خريطة سوريا الخضراء، ويساعدنا أن نعرف أين نزرع أولاً.</p>
+<form id="f" novalidate>
+<div><label for="gov">المحافظة</label><select id="gov"></select></div>
+<div><label for="place">القرية أو الحي</label><input id="place" placeholder="مثلاً: حي الميدان، دمشق" autocomplete="off"></div>
+<fieldset style="border:0;padding:0;margin:0"><legend style="font-weight:700;margin-bottom:6px">حالة المكان</legend>
+<div class="pills">
+<input type="radio" name="st" id="st1" value="تحتاج تشجير" checked><label for="st1">تحتاج تشجير</label>
+<input type="radio" name="st" id="st2" value="احترقت"><label for="st2">احترقت</label>
+<input type="radio" name="st" id="st3" value="مشجّرة"><label for="st3">مشجّرة ونريد حمايتها</label>
+</div></fieldset>
+<div><label for="nt">ملاحظة (اختياري)</label><textarea id="nt" placeholder="ماذا يوجد هناك؟ هل هناك ماء قريب؟"></textarea></div>
+<div><button class="btn main" type="submit">أرسل البلاغ</button></div>
+<p class="msg" id="msg" hidden></p>
+</form>
+</div>
+</section>
+
+<section class="band" id="join" aria-labelledby="jh">
+<div class="wrap">
+<h2 id="jh">كيف تشارك؟</h2>
+<div class="steps">
+<div class="step"><h3>تعلّم وانشر</h3><p>شارك بطاقة «هل تعلم؟» مع أهلك وأصدقائك. المعرفة أول شجرة نزرعها.</p></div>
+<div class="step"><h3>أخبرنا عن منطقتك</h3><p>أرسل صورة ومعلومة عن مكان يحتاج تشجيراً أو حماية.</p></div>
+<div class="step"><h3>ازرع مع حملة قريبة</h3><p>انضم لحملات الزراعة التطوعية مع المدارس والجامعات والمديريات.</p></div>
+</div>
+<p class="money"><b>لا نجمع أي أموال حالياً.</b> نبني الثقة بالعمل أولاً. حين نبدأ بالتبرعات، ستكون عبر جهة قانونية وبتقارير علنية عن كل ليرة.</p>
+</div>
+</section>
+
+<section class="band principles" id="about" aria-labelledby="ah">
+<div class="wrap">
+<h2 id="ah">مِلك لكل السوريين</h2>
+<div class="pgrid">
+<div><h3>مفتوحة</h3><p>المحتوى والكود مفتوحان. أي سوري يستطيع أن يستعملهما ويضيف إليهما.</p></div>
+<div><h3>محايدة</h3><p>لا سياسة ولا طائفة ولا منطقة فوق أخرى. الشجرة لا تسأل من زرعها.</p></div>
+<div><h3>صادقة</h3><p>كل رقم بمصدره، ونقيس الأشجار التي بقيت حية، لا التي زُرعت فقط.</p></div>
+</div>
+</div>
+</section>
+
+<footer class="band">
+<div class="wrap">
+<p><b>سوريا خضرا</b> · نسخة تجريبية أولى، قيد البناء.</p>
+<p style="margin-top:12px">المصادر:</p>
+<ul>
+<li><a href="https://wikifarmer.com/library/en/article/syria-vegetation-cover-forest-loss">مساحة الغابات في سوريا (أرقام FAO 2020)</a></li>
+<li><a href="https://english.enabbaladi.net/archives/2025/08/agriculture-ministry-assesses-wildfire-damage-in-latakia-syria">تقييم وزارة الزراعة لأضرار حرائق اللاذقية 2025</a></li>
+<li><a href="https://sana.sy/en/local/2285751">عيد الشجرة الـ74، سانا</a></li>
+</ul>
+</div>
+</footer>
+
+<script>
+{
+const Z={
+coast:{n:'الساحل والجبال الساحلية',c:'مطر غزير وجبال خضراء، وفيها أكثر غابات سوريا.',t:[['oak','السنديان','يعيش مئات السنين، وجذوره تثبّت تربة المنحدرات.'],['pine','الصنوبر البروتي','ينمو بسرعة، لكنه سريع الاشتعال، لذلك نخلطه بأنواع أخرى.'],['oak','الغار','ينبت طبيعياً في جبال الساحل، ومن زيته صابون الغار.'],['oak','الخرنوب','يتحمل الجفاف، وثمره غذاء ودبس.']]},
+inner:{n:'الداخل وسهل الغاب',c:'مطر متوسط، صيف حار وشتاء بارد.',t:[['oak','البطم الأطلسي','شجرة برية قوية، ويُطعَّم عليها الفستق الحلبي.'],['oak','اللوز','يزهر مبكراً ويتحمل قلة الماء.'],['oak','الزيتون','رمز الأرض السورية، ويعيش طويلاً.']]},
+jazira:{n:'الجزيرة',c:'سهول واسعة، ومطر متوسط إلى قليل.',t:[['oak','الزيتون','يتحمل الصيف الطويل، ويعيش طويلاً.'],['oak','اللوز','يزهر مبكراً ويتحمل قلة الماء.'],['oak','البطم الأطلسي','شجرة برية قوية تناسب الأراضي الجافة.']]},
+euph:{n:'الفرات والبادية',c:'مطر قليل جداً وحرارة عالية، والحياة حول النهر.',t:[['pine','الحور الفراتي','ينمو طبيعياً على ضفاف الفرات.'],['oak','الطرفاء','تتحمل الملوحة والجفاف، وتصدّ الرمال.'],['oak','الرغل','شجيرة رعوية تثبّت تربة البادية وتطعم المواشي.']]},
+dam:{n:'دمشق وريفها',c:'مطر قليل إلى متوسط، والغوطة تعيش على بردى.',t:[['pine','الصنوبر الحلبي','يتحمل الجفاف، ويُزرع كثيراً في التشجير الحراجي.'],['oak','الزيتون','رمز الأرض السورية، ويعيش طويلاً.'],['oak','اللوز','يزهر مبكراً ويتحمل قلة الماء.']]},
+south:{n:'الجنوب وحوران',c:'تربة بازلتية خصبة، وشتاء بارد.',t:[['oak','الزيتون','يحب تربة حوران، ويعيش طويلاً.'],['oak','البطم الأطلسي','شجرة برية قوية تناسب المرتفعات.'],['oak','السنديان','يناسب مرتفعات الجنوب الغربي.']]}
+};
+const G=[
+['idlib','إدلب','inner',2,1,1],['aleppo','حلب','inner',3,1,1],['raqqa','الرقة','euph',4,1,1],['hasakah','الحسكة','jazira',5,1,1],
+['latakia','اللاذقية','coast',1,2,1],['hama','حماة','inner',2,2,2],['deir','دير الزور','euph',4,2,2],
+['tartus','طرطوس','coast',1,3,1],['homs','حمص','inner',2,3,3],
+['damascus','دمشق','dam',2,4,1],['rif','ريف دمشق','dam',3,4,2],
+['quneitra','القنيطرة','south',1,5,1],['daraa','درعا','south',2,5,1],['suwayda','السويداء','south',3,5,1]
+];
+const $=id=>document.getElementById(id);
+const tiles=$('tiles'),gov=$('gov');
+tiles.innerHTML='<div class="sea" style="grid-column:1;grid-row:1">المتوسط</div>'+G.map(g=>`<button type="button" class="tile" data-id="${g[0]}" aria-pressed="false" style="grid-column:${g[3]} / span ${g[5]};grid-row:${g[4]}">${g[1]}</button>`).join('');
+gov.innerHTML=G.map(g=>`<option value="${g[0]}">${g[1]}</option>`).join('');
+const show=id=>{
+const g=G.find(x=>x[0]===id)||G[4];const z=Z[g[2]];
+for(const b of tiles.querySelectorAll('.tile'))b.setAttribute('aria-pressed',b.dataset.id===g[0]?'true':'false');
+$('gname').textContent=g[1];$('zname').textContent='منطقة: '+z.n;$('clim').textContent=z.c;
+$('trees').innerHTML=z.t.map(t=>`<li><svg viewBox="0 0 10 10" aria-hidden="true"><use href="#${t[0]==='pine'?'icp':'ic'}"/></svg><div><b>${t[1]}</b><span>${t[2]}</span></div></li>`).join('');
+gov.value=g[0];
+};
+tiles.addEventListener('click',e=>{const b=e.target.closest('.tile');if(b)show(b.dataset.id)});
+gov.addEventListener('change',()=>show(gov.value));
+show('latakia');
+
+const K=[
+['oak','جذور الأشجار تمسك التربة على المنحدرات، فلا يجرفها المطر.'],
+['oak','السنديان يعيش مئات السنين. شجرة تزرعها اليوم قد يستظل بها أحفاد أحفادك.'],
+['oak','الخرنوب شجرة أصيلة في بلاد الشام، تتحمل الجفاف، ومن ثمرها يُصنع الدبس.'],
+['oak','صابون الغار الحلبي يُصنع من زيت الزيتون وزيت الغار، والغار ينبت في جبال الساحل.'],
+['oak','البطم الأطلسي شجرة برية سورية، يُطعَّم عليها الفستق الحلبي.'],
+['pine','ظل الأشجار في الشوارع يخفّف حرارة المكان في الصيف.'],
+['oak','في 25 كانون الأول 2025 احتفلت سوريا بعيد الشجرة الـ74 بحملة تشجير في ريف اللاذقية.']
+];
+const cards=$('cards');
+cards.innerHTML=K.map(k=>`<article class="card"><svg viewBox="0 0 10 10" aria-hidden="true"><use href="#${k[0]==='pine'?'icp':'ic'}"/></svg><p>${k[1]}</p></article>`).join('');
+const step=d=>{const c=cards.querySelector('.card');const w=c?c.getBoundingClientRect().width+14:300;cards.scrollBy({left:d*w,behavior:'smooth'})};
+$('next').addEventListener('click',()=>step(-1));
+$('prev').addEventListener('click',()=>step(1));
+cards.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
+cards.tabIndex=0;
+
+const NS='http://www.w3.org/2000/svg';
+let s=7;const r=()=>(s=s*16807%2147483647)/2147483647;
+const plant=(id,y,sc,n)=>{
+const g=$(id);let h='';
+for(let i=0;i<n;i++){const x=20+i*(1160/(n-1))+(r()-.5)*30;const yy=y+(r()-.5)*10;const k=sc*(.8+r()*.4);
+const kind=x>660?'burnt':(r()<.6?'pine':'oak');
+if(x>520&&x<680&&id==='rownear')continue;
+h+=`<use href="#${kind}" transform="translate(${x.toFixed(0)} ${yy.toFixed(0)}) scale(${k.toFixed(2)})"/>`;}
+g.innerHTML=h;
+};
+plant('rowfar',330,.5,22);plant('rowmid',384,.75,16);plant('rownear',436,1.05,10);
+
+$('f').addEventListener('submit',e=>{
+e.preventDefault();
+const m=$('msg');const p=$('place').value.trim();
+const st=document.querySelector('input[name=st]:checked').value;
+const gname=gov.options[gov.selectedIndex].text;
+m.hidden=false;
+m.textContent=p?`شكراً! هذه نسخة تجريبية، لذلك لم يُرسل البلاغ بعد. سيصبح «${p}» في ${gname} (${st}) نقطة على الخريطة حين يعمل الموقع.`:'اكتب اسم القرية أو الحي أولاً.';
+});
+}
+</script>
+</body>
+</html>
