@@ -53,3 +53,17 @@ function treeLabels(items){items.forEach(x=>{const st=tst(x);if(st[0]==='d'||(le
 function treeCard(x){const T=TREES[layer],st=tst(x);const nm=level==='D'?x.ar:'محافظة '+x.ar;
  if(st[1]<0){info.innerHTML='<h2>'+esc(nm)+'</h2><p>لم نجد مصدراً موثوقاً يذكر هذه الشجرة هنا حتى الآن. هذا لا يعني أنها غير موجودة.</p>';return}
  const ids=st[2]||[st[1]];info.innerHTML='<h2>'+esc(nm)+'</h2>'+ids.map(i=>{const s=T.sites[i];return '<p><b>'+esc(s.name)+'</b><br><span class="sub">'+esc(s.gov)+'</span></p><p>'+esc(s.fact)+'</p><p class="src">المصدر: <a href="'+s.url+'" target="_blank" rel="noopener">'+esc(s.src)+'</a></p>'}).join('')+'<span class="stamp">⏳ تحتاج مراجعة خبير</span>'}
+Object.assign(TREES,{
+A:{t:'أين ينمو البطم الأطلسي في سوريا؟',lead:'البطم شجرة برية سورية يُطعَّم عليها الفستق الحلبي. اضغط على منطقة لترى ما نعرفه عنها.',sites:[
+ {d:['Al-Hasakeh'],name:'جبل عبد العزيز',gov:'الحسكة · منطقة الحسكة',fact:'في نباتاته البرية شجيرات البطم، وفيه مشروع تشجير واسع يزرع البطم والصنوبر البروتي والحلبي (توصيف BirdLife لعام 1994).',src:'BirdLife International',url:'https://datazone.birdlife.org/site/factsheet/jabal-abdul-aziz-iba-syria'}]},
+J:{t:'أين ينمو الصنوبر الحلبي في سوريا؟',lead:'الصنوبر الحلبي يتحمل الجفاف ويُزرع كثيراً في التشجير. اضغط على منطقة لترى ما نعرفه عنها.',sites:[
+ {g:['SYR-TA'],name:'غابة بيت الميسرة، منطقة القدموس',gov:'طرطوس',fact:'غابة طبيعية من الصنوبر الحلبي مساحتها نحو 14 هكتاراً. منطقة القدموس غير منفصلة في حدود الخريطة، لذلك لوّنا المحافظة.',src:'مجلة جامعة تشرين، 2021',url:'https://journal.tishreen.edu.sy/index.php/bioscnc/article/download/10731/10279/41318'},
+ {d:['Al-Hasakeh'],name:'جبل عبد العزيز (تشجير)',gov:'الحسكة · منطقة الحسكة',fact:'من الأنواع المزروعة في مشروع تشجير الجبل، لا من الغابات الطبيعية.',src:'BirdLife International',url:'https://datazone.birdlife.org/site/factsheet/jabal-abdul-aziz-iba-syria'}]},
+E:{t:'أين ينمو الحور الفراتي في سوريا؟',lead:'الحور الفراتي ينمو طبيعياً على ضفاف الفرات. اضغط على منطقة لترى ما نعرفه عنها.',sites:[
+ {d:['Deir-ez-Zor'],name:'التبني والبغيلية والمريعية وحويجة صقر',gov:'دير الزور · منطقة دير الزور',fact:'من مواقع انتشاره الطبيعي في حوض الفرات الأدنى التي درستها جامعة دمشق (2021–2022). أعلى إنتاجية خشبية كانت في المريعية.',src:'جامعة دمشق، كلية الزراعة',url:'https://www.damascusuniversity.edu.sy/agri/downloads/files/1691997101_ملخص خالد العيسى.pdf'},
+ {d:['Al Mayadin'],name:'الميادين',gov:'دير الزور · منطقة الميادين',fact:'أحد المواقع الخمسة في الدراسة نفسها.',src:'جامعة دمشق، كلية الزراعة',url:'https://www.damascusuniversity.edu.sy/agri/downloads/files/1691997101_ملخص خالد العيسى.pdf'}]},
+X:{t:'أين تنمو الطرفاء في سوريا؟',lead:'الطرفاء شجيرة تتحمل الملوحة والجفاف. اضغط على منطقة لترى ما نعرفه عنها.',sites:[
+ {g:['SYR-RD'],name:'بحيرة العتيبة',gov:'ريف دمشق',fact:'درست الهيئة العامة للبحوث العلمية الزراعية أنواع الطرفاء في النظام البيئي لبحيرة العتيبة. المصدر لا يحدد المنطقة الإدارية.',src:'الهيئة العامة للبحوث العلمية الزراعية',url:'https://gcsar.gov.sy/en/?p=1040'}]},
+Q:{t:'أين ينمو الرغل في سوريا؟',lead:'الرغل شجيرة رعوية تتحمل الملوحة والجفاف، وتُزرع لإعادة تأهيل البادية. اضغط على منطقة لترى ما نعرفه عنها.',sites:[
+ {g:['SYR-HM'],name:'الشيخ هلال ووادي العذيب',gov:'حماة',fact:'جُمعت منهما نباتات الرغل لدراسات الإكثار: الرغل الملحي من الشيخ هلال في البادية، والرغل أبيض الفروع من مركز وادي العذيب.',src:'FAO AGRIS؛ مجلة جامعة تشرين',url:'https://agris.fao.org/search/en/records/6759c2ca0ce2cede71cb3b74'}]}
+});

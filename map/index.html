@@ -78,17 +78,24 @@ footer a{color:inherit}
 <div class="grp"><span class="gl">الطقس</span><div class="seg row">
 <button id="lR" aria-pressed="true">🌧️ أمطار الموسم</button>
 </div></div>
-<div class="grp"><span class="gl">الأشجار</span><div class="seg row">
+<div class="grp"><span class="gl">الأشجار والشجيرات</span><div class="seg row">
 <button id="lO" aria-pressed="false">🌳 السنديان</button>
 <button id="lT" aria-pressed="false">🌲 الصنوبر البروتي</button>
 <button id="lK" aria-pressed="false">🫘 الخرنوب</button>
 <button id="lH" aria-pressed="false">🍃 الغار</button>
+<button id="lA" aria-pressed="false">🌿 البطم الأطلسي</button>
+<button id="lJ" aria-pressed="false">🌲 الصنوبر الحلبي</button>
+<button id="lE" aria-pressed="false">🌳 الحور الفراتي</button>
+<button id="lX" aria-pressed="false">🪴 الطرفاء</button>
+<button id="lQ" aria-pressed="false">🌱 الرغل</button>
 </div></div>
 <div class="grp"><span class="gl">الزراعة</span><div class="seg row">
 <button id="lV" aria-pressed="false">🫒 الزيتون</button>
 <button id="lP" aria-pressed="false">🌰 الفستق الحلبي</button>
 <button id="lW" aria-pressed="false">🌾 القمح</button>
 <button id="lC" aria-pressed="false">☁️ القطن</button>
+<button id="lY" aria-pressed="false">🍎 التفاح</button>
+<button id="lZ" aria-pressed="false">🍊 الحمضيات</button>
 </div></div>
 <div class="grp"><span class="gl">الطبيعة</span><div class="seg row">
 <button id="lN" aria-pressed="false">🏞️ الأنهار</button>
@@ -164,7 +171,16 @@ C:{t:'أين يُزرع القطن في سوريا؟',lead:'المحافظات �
  cls:{'SYR-RA':0,'SYR-DY':0,'SYR-HA':0,'SYR-HL':1,'SYR-HM':1},keys:['تتركز فيها زراعة القطن','مساحات محدودة'],nokey:'غير مذكورة',empty:'لم تذكر الوزارة زراعة قطن في هذه المحافظة.',
  note:{'SYR-RA':'نحو 13.7 ألف هكتار مزروعة بالقطن هذا الموسم.','SYR-DY':'نحو 10 آلاف دونم (ألف هكتار) مزروعة، من أصل 84,636 دونماً كانت مخططة.','SYR-HM':'في سهل الغاب لم تتجاوز المساحة 44 ألف متر مربع، بعد أن كانت 70 مليون متر مربع عام 2011.'},
  total:'المساحة المزروعة بالقطن في سوريا نحو 32 ألف هكتار، من أصل 50 ألفاً كانت مخططة، والإنتاج المتوقع نحو 100 ألف طن.',
- srcs:[['وزارة الزراعة لسانا، تشرين الثاني 2026','https://sana.sy/economy/syrian-economy/2639676/'],['دير الزور: هاوار','https://hawarnews.com/ar/149355'],['الرقة والغاب: ألترا سوريا','https://ultrasyria.ultrasawt.com/%D8%B3%D9%88%D8%B1%D9%8A%D8%A7-%D8%AA%D8%AD%D8%A7%D9%88%D9%84-%D8%A5%D9%86%D8%B9%D8%A7%D8%B4-%D8%B5%D9%86%D8%A7%D8%B9%D8%A9-%D8%A7%D9%84%D9%82%D8%B7%D9%86-%D9%88%D8%B3%D8%B7-%D8%AA%D8%B1%D8%A7%D8%AC%D8%B9-%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D8%AD%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D8%B2%D8%B1%D9%88%D8%B9%D8%A9-%D9%88%D8%A7%D8%B1%D8%AA%D9%81%D8%A7%D8%B9-%D8%A7%D9%84%D8%AA%D9%83%D8%A7%D9%84%D9%8A%D9%81/%D9%81%D8%B1%D9%8A%D9%82-%D8%A7%D9%84%D8%AA%D8%AD%D8%B1%D9%8A%D8%B1/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1']]}
+ srcs:[['وزارة الزراعة لسانا، تشرين الثاني 2026','https://sana.sy/economy/syrian-economy/2639676/'],['دير الزور: هاوار','https://hawarnews.com/ar/149355'],['الرقة والغاب: ألترا سوريا','https://ultrasyria.ultrasawt.com/%D8%B3%D9%88%D8%B1%D9%8A%D8%A7-%D8%AA%D8%AD%D8%A7%D9%88%D9%84-%D8%A5%D9%86%D8%B9%D8%A7%D8%B4-%D8%B5%D9%86%D8%A7%D8%B9%D8%A9-%D8%A7%D9%84%D9%82%D8%B7%D9%86-%D9%88%D8%B3%D8%B7-%D8%AA%D8%B1%D8%A7%D8%AC%D8%B9-%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D8%AD%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D8%B2%D8%B1%D9%88%D8%B9%D8%A9-%D9%88%D8%A7%D8%B1%D8%AA%D9%81%D8%A7%D8%B9-%D8%A7%D9%84%D8%AA%D9%83%D8%A7%D9%84%D9%8A%D9%81/%D9%81%D8%B1%D9%8A%D9%82-%D8%A7%D9%84%D8%AA%D8%AD%D8%B1%D9%8A%D8%B1/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1']]},
+Y:{t:'أين يُزرع التفاح في سوريا؟',lead:'المحافظات الرئيسية لزراعة التفاح، حسب تقرير وزارة الزراعة لعام 2025.',sub:'زراعة التفاح · تقرير 2025',legend:'زراعة التفاح، تقرير 2025:',
+ cls:{'SYR-SU':0,'SYR-RD':0,'SYR-HI':0},keys:['من المحافظات الرئيسية للتفاح'],nokey:'غير مذكورة',empty:'التقرير لا يذكر هذه المحافظة بين المحافظات الرئيسية للتفاح.',
+ total:'تغطي بساتين التفاح في سوريا نحو 51 ألف هكتار، فيها نحو 16 مليون شجرة.',
+ srcs:[['تقرير وزارة الزراعة 2025 عبر Arab News','https://www.arabnews.pk/middle-east/syrias-218-million-fruit-trees-face-challenges-from-drought-and-climate-change-3006487']]},
+Z:{t:'أين تُزرع الحمضيات في سوريا؟',lead:'المساحة المزروعة بالحمضيات في الساحل، حسب مديريات الزراعة، موسم 2025–2026.',sub:'المساحة المزروعة بالحمضيات · موسم 2025–2026',unit:'هكتار',legend:'المساحة المزروعة بالحمضيات (هكتار):',
+ vals:{'SYR-LA':31000,'SYR-TA':9200},cut:[20000,5000],keys:['أكثر من 20 ألف','5–20 ألف'],nokey:'أقل من 1% من الإنتاج',empty:'المحافظات خارج الساحل تنتج أقل من 1% من الحمضيات، في حدائق منزلية.',
+ note:{'SYR-LA':'فيها نحو 10.2 مليون شجرة، والإنتاج المتوقع نحو 440 ألف طن. اللاذقية وحدها 77% من زراعة الحمضيات.','SYR-TA':'فيها أكثر من 3.2 مليون شجرة مثمرة، والإنتاج المتوقع نحو 149,800 طن.'},
+ total:'التقدير الأولي لإنتاج سوريا كلها نحو 590 ألف طن في موسم 2025–2026.',
+ srcs:[['مديريتا زراعة اللاذقية وطرطوس ومكتب الحمضيات عبر عنب بلدي، 30 تشرين الثاني 2025','https://www.enabbaladi.net/785993/']]}
 };
 function cindex(x){const C=CROPS[layer];if(!C)return -1;if(C.cls)return x.id in C.cls?C.cls[x.id]:-1;const v=C.vals[x.id];if(v!=null){for(let i=0;i<C.cut.length;i++)if(v>=C.cut[i])return i}if(C.some&&C.some.includes(x.id))return C.keys.length-1;return -1}
 function fmt(v){return v.toLocaleString('en-US')}
@@ -224,7 +240,7 @@ function pick(x){
   }else card(st[1],'محافظة '+x.ar,'');}
 }
 function setLevel(l){level=l;selId=null;document.getElementById('bD').setAttribute('aria-pressed',l==='D');document.getElementById('bG').setAttribute('aria-pressed',l==='G');draw();info.innerHTML='<p class="sub">اختر '+(l==='D'?'منطقة':'محافظة')+' على الخريطة.</p>'}
-const LAY=['O','R','V','P','W','C','N','S','F','M','B','K','H','T'];
+const LAY=['O','R','V','P','W','C','N','S','F','M','B','K','H','T','A','J','E','X','Q','Y','Z'];
 function setLayer(l){layer=l;natSel=-1;const Nt=NAT[l],B=l==='B';const Tr=TREES[l];const H=CROPS[l]||Nt||Tr||(B?BAD:null);if(Nt||B||Tr){setNat(l,Nt,B,H);return}const C=CROPS[l];document.getElementById('h1').textContent=C?C.t:l==='O'?'أين ينمو السنديان في سوريا؟':'كم أمطرت سوريا هذا الموسم؟';document.getElementById('lead').textContent=C?C.lead:l==='O'?'خريطة لما وثّقته مصادرنا حتى الآن. اضغط على أي منطقة لترى ما نعرفه عنها.':'الأمطار منذ بداية الموسم مقارنةً بمعدّلها في كل منطقة. اضغط على منطقة لترى الأرقام.';selId=null;LAY.forEach(k=>document.getElementById('l'+k).setAttribute('aria-pressed',k===l));document.getElementById('legX').hidden=true;document.getElementById('bG').disabled=false;document.getElementById('legO').hidden=l!=='O';document.getElementById('legR').hidden=l!=='R';const lc=document.getElementById('legC');lc.hidden=!C;if(C)lc.innerHTML='<span style="width:100%">'+C.legend+'</span>'+C.keys.map((k,i)=>'<span><i class="kc'+i+'"></i>'+k+'</span>').join('')+'<span><i class="kx"></i>'+C.nokey+'</span>';document.getElementById('oakList').hidden=l!=='O';const bD=document.getElementById('bD');bD.disabled=!!C;if(C&&level!=='G'){level='G';bD.setAttribute('aria-pressed',false);document.getElementById('bG').setAttribute('aria-pressed',true)}draw();info.innerHTML='<p class="sub">'+(C?'اختر محافظة على الخريطة. أرقام هذه الخريطة متوفرة على مستوى المحافظات فقط.':'اختر '+(level==='D'?'منطقة':'محافظة')+' على الخريطة.')+'</p>'}
 function setNat(l,Nt,B,H){document.getElementById('h1').textContent=H.t;document.getElementById('lead').textContent=H.lead;selId=null;LAY.forEach(k=>document.getElementById('l'+k).setAttribute('aria-pressed',k===l));['legO','legR','legC'].forEach(i=>document.getElementById(i).hidden=true);const lx=document.getElementById('legX');lx.hidden=false;lx.innerHTML=Nt?Nt.legend:TREES[l]?TLEG:BAD.legend;document.getElementById('oakList').hidden=true;const bD=document.getElementById('bD'),bG=document.getElementById('bG');bD.disabled=!!Nt;bG.disabled=B;level=B?'D':Nt?'G':level;bD.setAttribute('aria-pressed',level==='D');bG.setAttribute('aria-pressed',level==='G');draw();info.innerHTML='<p class="sub">'+(Nt?'اضغط على '+(l==='N'?'نهر':'علامة')+' على الخريطة.':TREES[l]?'اختر '+(level==='D'?'منطقة':'محافظة')+' على الخريطة.':'اختر منطقة على الخريطة. هذه الخريطة على مستوى المناطق فقط.')+'</p>'}
 LAY.forEach(k=>document.getElementById('l'+k).onclick=()=>setLayer(k));
