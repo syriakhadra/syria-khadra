@@ -75,6 +75,9 @@ footer a{color:inherit}
 <div class="seg wrap" role="group" aria-label="الطبقة">
 <button id="lR" aria-pressed="true">🌧️ أمطار الموسم</button>
 <button id="lO" aria-pressed="false">🌳 السنديان</button>
+<button id="lT" aria-pressed="false">🌲 الصنوبر البروتي</button>
+<button id="lK" aria-pressed="false">🫘 الخرنوب</button>
+<button id="lH" aria-pressed="false">🍃 الغار</button>
 <button id="lV" aria-pressed="false">🫒 الزيتون</button>
 <button id="lP" aria-pressed="false">🌰 الفستق الحلبي</button>
 <button id="lW" aria-pressed="false">🌾 القمح</button>
@@ -180,7 +183,7 @@ function draw(){
  svg.textContent='';const items=level==='D'?GEO.D:GEO.G;
  items.forEach(x=>{
   const p=document.createElementNS(NS,'path');p.setAttribute('d',x.d);
-  const st=level==='D'?statusD(x):statusG(x);p.setAttribute('class',(layer==='R'?rcls(rv(x)):layer==='B'?bcls(x):NAT[layer]?'n':CROPS[layer]?(cindex(x)<0?'rx':'c'+cindex(x)):st[0])+(x.id===selId?' sel':''));
+  const st=level==='D'?statusD(x):statusG(x);p.setAttribute('class',(layer==='R'?rcls(rv(x)):layer==='B'?bcls(x):TREES[layer]?tcls(x):NAT[layer]?'n':CROPS[layer]?(cindex(x)<0?'rx':'c'+cindex(x)):st[0])+(x.id===selId?' sel':''));
   p.setAttribute('tabindex','0');p.setAttribute('role','button');
   const t=document.createElementNS(NS,'title');t.textContent=x.ar;p.appendChild(t);
   p.onclick=()=>pick(x);p.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(x)}};
@@ -189,7 +192,7 @@ function draw(){
  if(CROPS[layer])items.forEach(x=>{if(cindex(x)>=0){const t=document.createElementNS(NS,'text');t.setAttribute('x',x.cx);t.setAttribute('y',x.cy);t.setAttribute('text-anchor','middle');t.setAttribute('class','lbl');t.textContent=x.ar;svg.appendChild(t)}});
  if(layer==='O')items.forEach(x=>{const st=level==='D'?statusD(x):statusG(x);if(st[0]==='d'||(level==='G'&&st[0]!=='n')){
   const o=OFF[x.id]||[0,0];const t=document.createElementNS(NS,'text');t.setAttribute('x',x.cx+o[0]);t.setAttribute('y',x.cy+o[1]);t.setAttribute('text-anchor','middle');t.setAttribute('class','lbl');t.textContent=x.ar;svg.appendChild(t)}});
- natList();if(NAT[layer])drawNat();
+ natList();if(NAT[layer])drawNat();if(TREES[layer])treeLabels(items);
 }
 function esc(s){return s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
 function card(i,title,sub){
@@ -203,16 +206,16 @@ function rainCard(x){const v=rv(x);const nm=level==='D'?x.ar:'محافظة '+x.a
  info.innerHTML='<h2>'+esc(nm)+'</h2><p class="sub">'+esc(sub)+' · من 1 أيلول حتى 10 كانون الأول 2026</p><p class="big">'+q+'% من المعدّل</p><p>أمطرت نحو <b>'+v[0]+' ملم</b>، والمعدّل لهذه الفترة نحو '+v[1]+' ملم. الأمطار هنا '+w+'.</p><p class="src">المصدر: <a href="https://data.humdata.org/dataset/syr-rainfall-subnational" target="_blank" rel="noopener">WFP عبر HDX</a>، تحديث 15 كانون الأول 2026</p><p class="note">تقدير من الأقمار الصناعية، لا قياس من محطة. أثر هذه الأرقام على مواعيد الزراعة: ⏳ تحتاج مراجعة خبير.</p>'}
 function pick(x){
  if(NAT[layer]){info.innerHTML='<p class="sub">اضغط على '+(layer==='N'?'نهر':'علامة')+' على الخريطة.</p>';return}
- selId=x.id;draw();if(layer==='B'){badCard(x);return}if(layer==='R'){rainCard(x);return}if(CROPS[layer]){cropCard(x);return}
+ selId=x.id;draw();if(layer==='B'){badCard(x);return}if(TREES[layer]){treeCard(x);return}if(layer==='R'){rainCard(x);return}if(CROPS[layer]){cropCard(x);return}
  if(level==='D'){const st=statusD(x);card(st[1],x.ar,'محافظة '+govName[x.gov]);}
  else{const st=statusG(x);if(st[0]==='d'&&st[2].length>1){
    info.innerHTML='<h2>محافظة '+esc(x.ar)+'</h2><p>فيها '+st[2].length+' مواقع موثّقة. اختر المناطق لترى التفاصيل:</p>'+st[2].map(d=>'<p>• '+esc(SITES[byD[d.id]].name)+'</p>').join('');
   }else card(st[1],'محافظة '+x.ar,'');}
 }
 function setLevel(l){level=l;selId=null;document.getElementById('bD').setAttribute('aria-pressed',l==='D');document.getElementById('bG').setAttribute('aria-pressed',l==='G');draw();info.innerHTML='<p class="sub">اختر '+(l==='D'?'منطقة':'محافظة')+' على الخريطة.</p>'}
-const LAY=['O','R','V','P','W','C','N','S','F','M','B'];
-function setLayer(l){layer=l;natSel=-1;const Nt=NAT[l],B=l==='B';const H=CROPS[l]||Nt||(B?BAD:null);if(Nt||B){setNat(l,Nt,B,H);return}const C=CROPS[l];document.getElementById('h1').textContent=C?C.t:l==='O'?'أين ينمو السنديان في سوريا؟':'كم أمطرت سوريا هذا الموسم؟';document.getElementById('lead').textContent=C?C.lead:l==='O'?'خريطة لما وثّقته مصادرنا حتى الآن. اضغط على أي منطقة لترى ما نعرفه عنها.':'الأمطار منذ بداية الموسم مقارنةً بمعدّلها في كل منطقة. اضغط على منطقة لترى الأرقام.';selId=null;LAY.forEach(k=>document.getElementById('l'+k).setAttribute('aria-pressed',k===l));document.getElementById('legX').hidden=true;document.getElementById('bG').disabled=false;document.getElementById('legO').hidden=l!=='O';document.getElementById('legR').hidden=l!=='R';const lc=document.getElementById('legC');lc.hidden=!C;if(C)lc.innerHTML='<span style="width:100%">'+C.legend+'</span>'+C.keys.map((k,i)=>'<span><i class="kc'+i+'"></i>'+k+'</span>').join('')+'<span><i class="kx"></i>'+C.nokey+'</span>';document.getElementById('oakList').hidden=l!=='O';const bD=document.getElementById('bD');bD.disabled=!!C;if(C&&level!=='G'){level='G';bD.setAttribute('aria-pressed',false);document.getElementById('bG').setAttribute('aria-pressed',true)}draw();info.innerHTML='<p class="sub">'+(C?'اختر محافظة على الخريطة. أرقام هذه الخريطة متوفرة على مستوى المحافظات فقط.':'اختر '+(level==='D'?'منطقة':'محافظة')+' على الخريطة.')+'</p>'}
-function setNat(l,Nt,B,H){document.getElementById('h1').textContent=H.t;document.getElementById('lead').textContent=H.lead;selId=null;LAY.forEach(k=>document.getElementById('l'+k).setAttribute('aria-pressed',k===l));['legO','legR','legC'].forEach(i=>document.getElementById(i).hidden=true);const lx=document.getElementById('legX');lx.hidden=false;lx.innerHTML=(Nt||BAD).legend;document.getElementById('oakList').hidden=true;const bD=document.getElementById('bD'),bG=document.getElementById('bG');bD.disabled=!!Nt;bG.disabled=B;level=B?'D':'G';bD.setAttribute('aria-pressed',level==='D');bG.setAttribute('aria-pressed',level==='G');draw();info.innerHTML='<p class="sub">'+(Nt?'اضغط على '+(l==='N'?'نهر':'علامة')+' على الخريطة.':'اختر منطقة على الخريطة. هذه الخريطة على مستوى المناطق فقط.')+'</p>'}
+const LAY=['O','R','V','P','W','C','N','S','F','M','B','K','H','T'];
+function setLayer(l){layer=l;natSel=-1;const Nt=NAT[l],B=l==='B';const Tr=TREES[l];const H=CROPS[l]||Nt||Tr||(B?BAD:null);if(Nt||B||Tr){setNat(l,Nt,B,H);return}const C=CROPS[l];document.getElementById('h1').textContent=C?C.t:l==='O'?'أين ينمو السنديان في سوريا؟':'كم أمطرت سوريا هذا الموسم؟';document.getElementById('lead').textContent=C?C.lead:l==='O'?'خريطة لما وثّقته مصادرنا حتى الآن. اضغط على أي منطقة لترى ما نعرفه عنها.':'الأمطار منذ بداية الموسم مقارنةً بمعدّلها في كل منطقة. اضغط على منطقة لترى الأرقام.';selId=null;LAY.forEach(k=>document.getElementById('l'+k).setAttribute('aria-pressed',k===l));document.getElementById('legX').hidden=true;document.getElementById('bG').disabled=false;document.getElementById('legO').hidden=l!=='O';document.getElementById('legR').hidden=l!=='R';const lc=document.getElementById('legC');lc.hidden=!C;if(C)lc.innerHTML='<span style="width:100%">'+C.legend+'</span>'+C.keys.map((k,i)=>'<span><i class="kc'+i+'"></i>'+k+'</span>').join('')+'<span><i class="kx"></i>'+C.nokey+'</span>';document.getElementById('oakList').hidden=l!=='O';const bD=document.getElementById('bD');bD.disabled=!!C;if(C&&level!=='G'){level='G';bD.setAttribute('aria-pressed',false);document.getElementById('bG').setAttribute('aria-pressed',true)}draw();info.innerHTML='<p class="sub">'+(C?'اختر محافظة على الخريطة. أرقام هذه الخريطة متوفرة على مستوى المحافظات فقط.':'اختر '+(level==='D'?'منطقة':'محافظة')+' على الخريطة.')+'</p>'}
+function setNat(l,Nt,B,H){document.getElementById('h1').textContent=H.t;document.getElementById('lead').textContent=H.lead;selId=null;LAY.forEach(k=>document.getElementById('l'+k).setAttribute('aria-pressed',k===l));['legO','legR','legC'].forEach(i=>document.getElementById(i).hidden=true);const lx=document.getElementById('legX');lx.hidden=false;lx.innerHTML=Nt?Nt.legend:TREES[l]?TLEG:BAD.legend;document.getElementById('oakList').hidden=true;const bD=document.getElementById('bD'),bG=document.getElementById('bG');bD.disabled=!!Nt;bG.disabled=B;level=B?'D':Nt?'G':level;bD.setAttribute('aria-pressed',level==='D');bG.setAttribute('aria-pressed',level==='G');draw();info.innerHTML='<p class="sub">'+(Nt?'اضغط على '+(l==='N'?'نهر':'علامة')+' على الخريطة.':TREES[l]?'اختر '+(level==='D'?'منطقة':'محافظة')+' على الخريطة.':'اختر منطقة على الخريطة. هذه الخريطة على مستوى المناطق فقط.')+'</p>'}
 LAY.forEach(k=>document.getElementById('l'+k).onclick=()=>setLayer(k));
 document.getElementById('bD').onclick=()=>setLevel('D');document.getElementById('bG').onclick=()=>setLevel('G');
 const ul=document.getElementById('sites');

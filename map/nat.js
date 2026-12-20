@@ -31,3 +31,25 @@ function badCard(x){const v=ANN[x.id];const sub='محافظة '+govName[x.gov];
 function natList(){let box=document.getElementById('natList');if(!box){box=document.createElement('div');box.id='natList';box.className='chips';const mb=document.querySelector('.mapbox');mb.parentNode.insertBefore(box,mb.nextSibling)}
  const L=NAT[layer];if(!L){box.hidden=true;box.innerHTML='';return}box.hidden=false;box.innerHTML='<p>أو اختر من القائمة:</p>';
  L.f.forEach((f,i)=>{const b=document.createElement('button');b.textContent=f.n;b.setAttribute('aria-pressed',natSel===i);b.onclick=()=>{natSel=i;draw();natCard(f);document.getElementById('info').scrollIntoView({behavior:'smooth',block:'nearest'})};box.appendChild(b)})}
+const TREES={
+K:{t:'أين ينمو الخرنوب في سوريا؟',lead:'المناطق التي وثّقت فيها المصادر أشجار الخرنوب البرية. اضغط على منطقة لترى ما نعرفه عنها.',sites:[
+ {d:['Lattakia','Jablah','Al-Qardaha','Al-Haffa'],name:'الخرنوب البري في ريف اللاذقية',gov:'اللاذقية · مناطق اللاذقية وجبلة والقرداحة والحفة',fact:'حصرت دراسة بين 2015 و2016 أشجار خرنوب تنمو طبيعياً في هذه المناطق الأربع، وصنّفتها في 19 طرازاً.',src:'مجلة جامعة تشرين',url:'https://journal.tishreen.edu.sy/index.php/bioscnc/article/view/4032'}]},
+H:{t:'أين ينمو الغار في سوريا؟',lead:'المناطق التي وثّقت فيها المصادر شجر الغار البري. اضغط على منطقة لترى ما نعرفه عنها.',sites:[
+ {d:['Lattakia'],name:'كسب ووادي قنديل والبسيط والبهلولية',gov:'اللاذقية · منطقة اللاذقية',fact:'من مواقع انتشار الغار الطبيعي التي درستها جامعة تشرين، وكسب أشهرها.',src:'مجلة جامعة تشرين، 2022',url:'https://journal.tishreen.edu.sy/index.php/bioscnc/article/download/12030/11163/62276'},
+ {g:['SYR-HM'],name:'منطقة الغاب',gov:'حماة',fact:'من مواقع الانتشار الطبيعي للغار التي درستها جامعة تشرين (2019–2020). المصدر يذكر «الغاب» ولا يحدّد المنطقة الإدارية.',src:'مجلة جامعة تشرين',url:'https://journal.tishreen.edu.sy/index.php/bioscnc/article/download/14655/12623/61401'},
+ {g:['SYR-LA','SYR-TA'],name:'أرياف الساحل',gov:'اللاذقية وطرطوس',fact:'ينتشر الغار بكثافة في المناطق الحراجية بأرياف الساحل، ويتعرض لقطف وقطع عشوائي. المصدر لا يحدّد المناطق بالاسم.',src:'تلفزيون سوريا',url:'https://www.syria.tv/%D9%88%D8%B1%D9%82-%D8%A7%D9%84%D8%BA%D8%A7%D8%B1-%D9%85%D8%B5%D8%AF%D8%B1-%D8%B1%D8%B2%D9%82-%D9%84%D8%A2%D9%84%D8%A7%D9%81-%D8%A7%D9%84%D8%B9%D8%A7%D8%A6%D9%84%D8%A7%D8%AA-%D9%81%D9%8A-%D8%A7%D9%84%D8%B3%D8%A7%D8%AD%D9%84-%D8%A7%D9%84%D8%B3%D9%88%D8%B1%D9%8A'}]},
+T:{t:'أين ينمو الصنوبر البروتي في سوريا؟',lead:'الصنوبر البروتي من أهم أشجار الغابات في سوريا. اضغط على منطقة لترى ما نعرفه عنها.',sites:[
+ {d:['Lattakia'],name:'كسب',gov:'اللاذقية · منطقة اللاذقية',fact:'الحدّ الشمالي لانتشار الصنوبر البروتي في الساحل السوري، الذي يمتد من كسب شمالاً حتى الشيخ بدر جنوباً.',src:'أكساد، 2016',url:'https://acsad.org/wp-content/uploads/2024/05/J72.pdf'},
+ {d:['Sheikh Badr'],name:'الشيخ بدر',gov:'طرطوس · منطقة الشيخ بدر',fact:'الحدّ الجنوبي لانتشار الصنوبر البروتي في الساحل السوري.',src:'أكساد، 2016',url:'https://acsad.org/wp-content/uploads/2024/05/J72.pdf'},
+ {d:['Al-Qardaha'],name:'منطقة القرداحة',gov:'اللاذقية · منطقة القرداحة',fact:'درست جامعة تشرين التجدد الطبيعي للصنوبر البروتي في مواقع محروقة هنا.',src:'مجلة جامعة تشرين، 2017',url:'https://journal.tishreen.edu.sy/index.php/bioscnc/article/download/3424/3228/13055'},
+ {g:['SYR-TA','SYR-LA'],name:'الساحل السوري',gov:'اللاذقية وطرطوس',fact:'ينتشر الصنوبر البروتي على امتداد الجبال الساحلية، ومن غاباته غابة كفرفو في طرطوس. المصدر لا يحدّد كل المناطق بالاسم.',src:'أكساد، 2016؛ مجلة جامعة تشرين، 2016',url:'https://acsad.org/wp-content/uploads/2024/05/J72.pdf'}]}
+};
+const TLEG='<span><i style="background:var(--dist)"></i>ذكرها المصدر بالاسم</span><span><i style="background:var(--gov)"></i>المصدر يذكر المحافظة فقط</span><span><i style="background:var(--none)"></i>لم نوثّقها بعد</span>';
+function tIdx(){const T=TREES[layer],bd={},bg={};T.sites.forEach((s,i)=>{(s.d||[]).forEach(x=>bd[x]=i);(s.g||[]).forEach(x=>{if(!(x in bg))bg[x]=i})});return[bd,bg]}
+function tst(x){const [bd,bg]=tIdx();if(level==='D'){if(x.id in bd)return['d',bd[x.id]];if(x.gov in bg)return['g',bg[x.gov]];return['n',-1]}
+ const ds=GEO.D.filter(d=>d.gov===x.id&&d.id in bd).map(d=>bd[d.id]);if(ds.length)return['d',ds[0],[...new Set(ds)]];if(x.id in bg)return['g',bg[x.id]];return['n',-1]}
+function tcls(x){return tst(x)[0]}
+function treeLabels(items){items.forEach(x=>{const st=tst(x);if(st[0]==='d'||(level==='G'&&st[0]!=='n')){const t=el('text',{x:x.cx,y:x.cy,'text-anchor':'middle',class:'lbl'});t.textContent=x.ar;svg.appendChild(t)}})}
+function treeCard(x){const T=TREES[layer],st=tst(x);const nm=level==='D'?x.ar:'محافظة '+x.ar;
+ if(st[1]<0){info.innerHTML='<h2>'+esc(nm)+'</h2><p>لم نجد مصدراً موثوقاً يذكر هذه الشجرة هنا حتى الآن. هذا لا يعني أنها غير موجودة.</p>';return}
+ const ids=st[2]||[st[1]];info.innerHTML='<h2>'+esc(nm)+'</h2>'+ids.map(i=>{const s=T.sites[i];return '<p><b>'+esc(s.name)+'</b><br><span class="sub">'+esc(s.gov)+'</span></p><p>'+esc(s.fact)+'</p><p class="src">المصدر: <a href="'+s.url+'" target="_blank" rel="noopener">'+esc(s.src)+'</a></p>'}).join('')+'<span class="stamp">⏳ تحتاج مراجعة خبير</span>'}
